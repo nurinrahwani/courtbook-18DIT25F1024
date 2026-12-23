@@ -13,7 +13,7 @@
 if (
     isset($_SESSION['logged_in']) &&
     isset($_SESSION['last_activity']) &&
-    (time() - $_SESSION['last_activity'] > 600)
+    (time() - $_SESSION['last_activity'] > 30)
 ) {
 
     $_SESSION = [];
