@@ -9,11 +9,6 @@
  * Academic Session: Session II : 2026/2027
  */
 
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-ini_set('display_startup_errors', 1);
-require_once __DIR__ . '/includes/config.php';
-
 $courts = require __DIR__ . '/data/courts.php';
 
 require_once __DIR__ . '/includes/header.php';
