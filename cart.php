@@ -1,9 +1,9 @@
 <?php
 /*
- * Full Name: [Nurin Rahwani binti Hasran]
- * Student Reg. Number: [18DIT25F1024]
- * Class: [DIT4B]
- * Track & Group: [SW4_G1]
+ * Full Name: Nurin Rahwani binti Hasran
+ * Student Reg. Number: 18DIT25F1024
+ * Class: DIT4B
+ * Track & Group: SW4_G1
  * Course: DFP40443 - Full Stack Web Development
  * Assessment: Practical Work 1
  * Academic Session: Session II : 2026/2027
@@ -29,7 +29,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         isset($_SESSION['cart'][$removeIndex])
     ) {
         unset($_SESSION['cart'][$removeIndex]);
-
         $_SESSION['cart'] = array_values($_SESSION['cart']);
     }
 
@@ -66,7 +65,9 @@ require_once __DIR__ . '/includes/header.php';
                     <th>Date</th>
                     <th>Start Time</th>
                     <th>Hours</th>
-                    <th>Fee</th>
+                    <th>Subtotal</th>
+                    <th>Discount</th>
+                    <th>Final Fee</th>
                     <th>Action</th>
                 </tr>
             </thead>
@@ -74,6 +75,18 @@ require_once __DIR__ . '/includes/header.php';
             <tbody>
 
                 <?php foreach ($_SESSION['cart'] as $index => $booking): ?>
+
+                    <?php
+                    $finalFee = (float) $booking['fee'];
+
+                    if ($booking['hours'] >= 3) {
+                        $subtotal = round($finalFee / 0.90, 2);
+                        $discount = round($subtotal * 0.10, 2);
+                    } else {
+                        $subtotal = $finalFee;
+                        $discount = 0;
+                    }
+                    ?>
 
                     <tr>
 
@@ -94,13 +107,19 @@ require_once __DIR__ . '/includes/header.php';
                         </td>
 
                         <td>
-                            RM <?= number_format($booking['fee'], 2) ?>
+                            RM <?= number_format($subtotal, 2) ?>
                         </td>
 
                         <td>
+                            RM <?= number_format($discount, 2) ?>
+                        </td>
 
+                        <td>
+                            RM <?= number_format($finalFee, 2) ?>
+                        </td>
+
+                        <td>
                             <form method="POST">
-
                                 <input
                                     type="hidden"
                                     name="removeIndex"
@@ -113,9 +132,7 @@ require_once __DIR__ . '/includes/header.php';
                                 >
                                     Remove
                                 </button>
-
                             </form>
-
                         </td>
 
                     </tr>
