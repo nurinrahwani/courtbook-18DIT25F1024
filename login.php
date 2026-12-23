@@ -106,6 +106,14 @@ require_once __DIR__ . '/includes/header.php';
 
     <h2>Login</h2>
 
+    <?php if (isset($_GET['status']) && $_GET['status'] === 'timeout'): ?>
+
+    <div class="alert alert-warning">
+        Your session has expired due to inactivity.
+        Please login again.
+    </div>
+    <?php endif; ?>
+
     <?php if ($error !== ''): ?>
 
         <div class="alert alert-danger">
