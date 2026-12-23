@@ -1,4 +1,3 @@
-
 <?php
 /*
  * Full Name: Nurin Rahwani binti Hasran
@@ -9,7 +8,6 @@
  * Assessment: Practical Work 1
  * Academic Session: Session II : 2026/2027
 */
-
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -175,6 +173,7 @@ require_once __DIR__ . '/includes/header.php';
                 type="date"
                 name="date"
                 class="form-control"
+                min="<?= date('Y-m-d') ?>"
                 value="<?= htmlspecialchars($date) ?>"
                 required
             >
@@ -189,6 +188,8 @@ require_once __DIR__ . '/includes/header.php';
                 type="time"
                 name="startTime"
                 class="form-control"
+                min="08:00"
+                max="21:00"
                 step="3600"
                 value="<?= htmlspecialchars($startTime) ?>"
                 required
@@ -204,6 +205,8 @@ require_once __DIR__ . '/includes/header.php';
                 type="number"
                 name="hours"
                 class="form-control"
+                min="1"
+                max="4"
                 value="<?= htmlspecialchars((string)$hoursInput) ?>"
                 required
             >
